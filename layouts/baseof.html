@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ site.Language.LanguageCode }}" data-theme="dark">
+<html lang="{{ site.Language.Locale }}" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +10,7 @@
   <meta name="theme-color" content="#0F1113">
   <link rel="canonical" href="{{ .Permalink }}">
   {{- range .AllTranslations }}
-  <link rel="alternate" hreflang="{{ .Language.LanguageCode }}" href="{{ .Permalink }}">
+  <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
   {{- end }}
   {{- with .OutputFormats.Get "rss" }}
   <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
@@ -24,7 +24,7 @@
   <meta property="og:title" content="{{ .Title }}">
   <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
   <meta property="og:url" content="{{ .Permalink }}">
-  <meta property="og:locale" content="{{ replace site.Language.LanguageCode "-" "_" }}">
+  <meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
 </head>
 <body>
   <a class="skip" href="#contenu">{{ i18n "skip" }}</a>

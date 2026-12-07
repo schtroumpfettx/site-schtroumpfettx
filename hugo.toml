@@ -15,8 +15,8 @@ summaryLength = 40
 
 [languages]
   [languages.fr]
-    languageName = "Français"
-    languageCode = "fr-FR"
+    label = "Français"
+    locale = "fr-FR"
     weight = 1
     contentDir = "content/fr"
     [languages.fr.params]
@@ -42,8 +42,8 @@ summaryLength = 40
       pageRef = "/a-propos"
       weight = 50
   [languages.en]
-    languageName = "English"
-    languageCode = "en-GB"
+    label = "English"
+    locale = "en-GB"
     weight = 2
     contentDir = "content/en"
     [languages.en.params]

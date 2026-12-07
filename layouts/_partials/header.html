@@ -16,10 +16,10 @@
       {{- $other := "" }}
       {{- range .Translations }}{{ $other = . }}{{ end }}
       {{- if $other }}
-      <a class="pill" href="{{ $other.RelPermalink }}" hreflang="{{ $other.Language.LanguageCode }}" lang="{{ $other.Language.LanguageCode }}" title="{{ i18n "switchLangLabel" }}">{{ i18n "switchLang" }}</a>
+      <a class="pill" href="{{ $other.RelPermalink }}" hreflang="{{ $other.Language.Locale }}" lang="{{ $other.Language.Locale }}" title="{{ i18n "switchLangLabel" }}">{{ i18n "switchLang" }}</a>
       {{- else }}
-        {{- range site.Languages }}{{ if ne .Lang site.Language.Lang }}
-      <a class="pill" href="{{ if eq .Lang "fr" }}/{{ else }}/{{ .Lang }}/{{ end }}" hreflang="{{ .LanguageCode }}" title="{{ i18n "switchLangLabel" }}">{{ i18n "switchLang" }}</a>
+        {{- range hugo.Sites }}{{ if ne .Language.Name site.Language.Name }}
+      <a class="pill" href="{{ .Home.RelPermalink }}" hreflang="{{ .Language.Locale }}" title="{{ i18n "switchLangLabel" }}">{{ i18n "switchLang" }}</a>
         {{- end }}{{ end }}
       {{- end }}
       <button class="pill theme-toggle" type="button" aria-label="{{ i18n "themeLabel" }}" title="{{ i18n "themeLabel" }}">
