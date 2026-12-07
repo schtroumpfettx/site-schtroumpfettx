@@ -53,4 +53,4 @@ La version anglaise porte **le même nom de fichier** dans `content/en/…` : Hu
 
 ## Licences
 
-Code : MIT. Contenus : CC BY-SA 4.0.
+Code : Apache 2.0 (fichier `LICENSE`). Contenus du dossier `content/` (articles, veille) : CC BY-SA 4.0.
