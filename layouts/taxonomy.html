@@ -1,0 +1,9 @@
+{{ define "main" }}
+<section class="wrap block">
+  <h1>{{ .Title }}</h1>
+  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+  {{ with .Pages }}
+  <ul class="cards">{{ range .ByDate.Reverse }}{{ partial "card.html" . }}{{ end }}</ul>
+  {{ else }}<p class="empty">{{ i18n "nothingYet" }}</p>{{ end }}
+</section>
+{{ end }}

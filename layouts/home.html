@@ -1,0 +1,23 @@
+{{ define "main" }}
+<section class="hero wrap">
+  <img class="hero-logo" src="/img/badge.svg" alt="" width="180" height="180">
+  <div>
+    <p class="tag-classif">{{ i18n "classif" }}</p>
+    <h1>{{ .Title }}</h1>
+    <div class="lead">{{ .Content }}</div>
+  </div>
+</section>
+{{ range slice "veille" "articles" }}
+  {{ with site.GetPage (printf "/%s" .) }}
+  <section class="wrap block">
+    <div class="block-head">
+      <h2>{{ if eq .Section "veille" }}{{ i18n "latestWatch" }}{{ else }}{{ i18n "latestArticles" }}{{ end }}</h2>
+      <a href="{{ .RelPermalink }}">{{ i18n "allPosts" }} →</a>
+    </div>
+    {{ with first 3 .Pages }}
+    <ul class="cards">{{ range . }}{{ partial "card.html" . }}{{ end }}</ul>
+    {{ else }}<p class="empty">{{ i18n "nothingYet" }}</p>{{ end }}
+  </section>
+  {{ end }}
+{{ end }}
+{{ end }}

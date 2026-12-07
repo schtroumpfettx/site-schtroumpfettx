@@ -1,0 +1,18 @@
+{{ define "main" }}
+<article class="wrap prose">
+  <header class="post-head">
+    <h1>{{ .Title }}</h1>
+    {{ if and .IsPage (ne .Section "") (not (in (slice "a-propos" "securite" "mentions-legales") .File.ContentBaseName)) }}
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      · {{ i18n "readingTime" .ReadingTime }}
+      {{ if ne .Lastmod .Date }}· {{ i18n "updated" }} {{ .Lastmod | time.Format ":date_long" }}{{ end }}
+    </p>
+    {{ end }}
+  </header>
+  {{ .Content }}
+  {{ with .GetTerms "tags" }}
+  <p class="tags">{{ i18n "tags" }} : {{ range . }}<a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a> {{ end }}</p>
+  {{ end }}
+</article>
+{{ end }}

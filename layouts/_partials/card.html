@@ -1,0 +1,7 @@
+<li class="card">
+  <a href="{{ .RelPermalink }}">
+    <span class="meta">{{ .Date | time.Format ":date_long" }} · {{ i18n "readingTime" .ReadingTime }}</span>
+    <strong>{{ .Title }}</strong>
+    <span class="summary">{{ with .Description }}{{ . }}{{ else }}{{ .Summary | plainify | truncate 180 }}{{ end }}</span>
+  </a>
+</li>

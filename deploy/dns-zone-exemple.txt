@@ -1,0 +1,6 @@
+; Enregistrements à créer chez le bureau d'enregistrement (OVHcloud), puis activer DNSSEC.
+schtroumpfettx.fr.      IN A      <IPv4 du VPS>
+schtroumpfettx.fr.      IN AAAA   <IPv6 du VPS>
+www                     IN CNAME  schtroumpfettx.fr.
+schtroumpfettx.fr.      IN CAA    0 issue "letsencrypt.org"
+schtroumpfettx.fr.      IN CAA    0 iodef "mailto:security@schtroumpfettx.fr"

@@ -1,0 +1,13 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="trust">🛡️ {{ i18n "noTracking" }} {{ i18n "hostedIn" }}.</p>
+    <ul class="footer-links">
+      {{- with site.GetPage "/securite" }}<li><a href="{{ .RelPermalink }}">{{ i18n "security" }}</a></li>{{ end }}
+      {{- with site.GetPage "/mentions-legales" }}<li><a href="{{ .RelPermalink }}">{{ i18n "legal" }}</a></li>{{ end }}
+      {{- with site.Home.OutputFormats.Get "rss" }}<li><a href="{{ .RelPermalink }}">{{ i18n "rss" }}</a></li>{{ end }}
+      <li><a rel="me" href="{{ site.Params.github }}">GitHub</a></li>
+      <li><a rel="me" href="{{ site.Params.fediverse }}">{{ site.Params.fediverseHandle }}</a></li>
+    </ul>
+    <p class="copy">© {{ now.Year }} schtroumpfettx · CC BY-SA 4.0</p>
+  </div>
+</footer>

@@ -1,0 +1,96 @@
+# Site schtroumpfettx : Hugo statique, bilingue FR/EN, sans aucune ressource tierce.
+baseURL = "https://schtroumpfettx.fr/"
+title = "schtroumpfettx"
+defaultContentLanguage = "fr"
+defaultContentLanguageInSubdir = false   # FR à la racine, EN sous /en/
+enableRobotsTXT = true
+disableKinds = []
+summaryLength = 40
+
+[params]
+  author = "schtroumpfettx"
+  github = "https://github.com/schtroumpfettx"                 # forge unique, plan de sortie : git push --mirror
+  fediverse = "https://schtroumpfettx.fr/@schtroumpfettx"      # GoToSocial (à créer)
+  fediverseHandle = "@schtroumpfettx@schtroumpfettx.fr"
+
+[languages]
+  [languages.fr]
+    languageName = "Français"
+    languageCode = "fr-FR"
+    weight = 1
+    contentDir = "content/fr"
+    [languages.fr.params]
+      description = "Cybersécurité, IA de confiance, cryptographie post-quantique et souveraineté numérique. Veille quotidienne expliquée simplement."
+    [[languages.fr.menus.main]]
+      name = "Veille"
+      pageRef = "/veille"
+      weight = 10
+    [[languages.fr.menus.main]]
+      name = "Articles"
+      pageRef = "/articles"
+      weight = 20
+    [[languages.fr.menus.main]]
+      name = "Projets"
+      pageRef = "/projets"
+      weight = 30
+    [[languages.fr.menus.main]]
+      name = "Conférences"
+      pageRef = "/conferences"
+      weight = 40
+    [[languages.fr.menus.main]]
+      name = "À propos"
+      pageRef = "/a-propos"
+      weight = 50
+  [languages.en]
+    languageName = "English"
+    languageCode = "en-GB"
+    weight = 2
+    contentDir = "content/en"
+    [languages.en.params]
+      description = "Cybersecurity, trustworthy AI, post-quantum cryptography and digital sovereignty. A daily threat watch explained in plain words."
+    [[languages.en.menus.main]]
+      name = "Watch"
+      pageRef = "/veille"
+      weight = 10
+    [[languages.en.menus.main]]
+      name = "Articles"
+      pageRef = "/articles"
+      weight = 20
+    [[languages.en.menus.main]]
+      name = "Projects"
+      pageRef = "/projets"
+      weight = 30
+    [[languages.en.menus.main]]
+      name = "Talks"
+      pageRef = "/conferences"
+      weight = 40
+    [[languages.en.menus.main]]
+      name = "About"
+      pageRef = "/a-propos"
+      weight = 50
+
+[taxonomies]
+  tag = "tags"
+
+[markup.goldmark.renderer]
+  unsafe = false            # pas de HTML brut dans le Markdown
+
+[markup.highlight]
+  noClasses = false         # couleurs du code dans le CSS, pas en style inline (compatible CSP)
+
+[privacy]
+  [privacy.youTube]
+    privacyEnhanced = true
+  [privacy.vimeo]
+    disable = true
+  [privacy.x]
+    disable = true
+
+[security]
+  enableInlineShortcodes = false
+  [security.funcs]
+    getenv = ['^HUGO_']
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
